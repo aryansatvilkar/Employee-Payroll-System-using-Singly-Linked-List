@@ -1,0 +1,98 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+
+Struct Node {
+    Int id;
+    Char name[50];
+    Float salary;
+    Struct Node* next;
+};
+
+Struct Node* head = NULL;
+
+// Function to create a new node
+Struct Node* createNode(int id, char name[], float salary) {
+    Struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));
+    newNode->id = id;
+    strcpy(newNode->name, name);
+    newNode->salary = salary;
+    newNode->next = NULL;
+    return newNode;
+}
+
+// Insert predefined employees
+Void addSampleData() {
+    Struct Node* emp1 = createNode(101, “Rahul”, 25000);
+    Struct Node* emp2 = createNode(102, “Priya”, 30000);
+    Struct Node* emp3 = createNode(103, “Amit”, 28000);
+
+    Emp1->next = emp2;
+    Emp2->next = emp3;
+    Head = emp1;
+}
+
+// Display Employees
+Void display() {
+    Struct Node* temp = head;
+    If (temp == NULL) {
+        Printf(“No Records Found!\n”);
+        Return;
+    }
+
+    Printf(“\n--- Employee Records ---\n”);
+    While(temp != NULL) {
+        Printf(“ID: %d | Name: %s | Salary: %.2f\n”,
+               Temp->id, temp->name, temp->salary);
+        Temp = temp->next;
+    }
+}
+
+// Search Employee
+Void search() {
+    Int id;
+    Printf(“Enter Employee ID to search: “);
+    Scanf(“%d”, &id);
+
+    Struct Node* temp = head;
+    While(temp != NULL) {
+        If(temp->id == id) {
+            Printf(“Employee Found!\n”);
+            Printf(“ID: %d | Name: %s | Salary: %.2f\n”,
+                   Temp->id, temp->name, temp->salary);
+            Return;
+        }
+        Temp = temp->next;
+    }
+    Printf(“Employee Not Found!\n”);
+}
+
+Int main() {
+    Int choice;
+
+    addSampleData();  // Preload employees
+
+    printf(“=====================================\n”);
+    printf(“ Employee Payroll System Project\n”);
+    printf(“=====================================\n”);
+
+    while(1) {
+        printf(“\n1. Display Employees”);
+        printf(“\n2. Search Employee”);
+        printf(“\n3. Exit”);
+        printf(“\nEnter your choice: “);
+        scanf(“%d”, &choice);
+
+        switch(choice) {
+            case 1: display(); break;
+            case 2: search(); break;
+            case 3:
+                printf(“Exiting Program…\n”);
+                exit(0);
+            default:
+                printf(“Invalid Choice!\n”);
+        }
+    }
+}
+
